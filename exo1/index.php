@@ -1,5 +1,5 @@
 <?php
-// Données : tableau associatif (nom de l'étudiant => moyenne)
+// Tableau associatif : nom => moyenne (slide 64)
 $etudiantsNote = [
     "JOHN"   => 9,
     "BOB"    => 15.5,
@@ -7,7 +7,7 @@ $etudiantsNote = [
     "ROSIE"  => 13
 ];
 
-// estAdmissible : retourne vrai si la note est supérieure ou égale à 10
+// Fonction : vrai si note >= 10 (slides 66, 71)
 function estAdmissible($note)
 {
     return $note >= 10;
@@ -20,20 +20,22 @@ function estAdmissible($note)
     <title>Etudiants-Note</title>
 </head>
 <body>
-    <!-- Tableau HTML des étudiants et de leurs notes -->
+    <!-- PHP mélangé avec du HTML (slide 58) -->
     <table id="table1" border="1">
         <tr>
             <th>Etudiant</th>
             <th>Note</th>
         </tr>
         <?php
-        // Parcours des étudiants : une ligne par étudiant, note en vert si admissible, sinon en rouge
+        // Boucle foreach sur les étudiants (slide 69)
         foreach ($etudiantsNote as $nom => $note) {
+            // Condition if/else : vert si admissible, sinon rouge (slide 67)
             if (estAdmissible($note)) {
                 $couleur = "rgb(136,248,136)";
             } else {
                 $couleur = "rgb(251,173,173)";
             }
+            // Affichage de la ligne avec echo (slide 61)
             echo '<tr class="row">';
             echo '<td class="etud">' . $nom . '</td>';
             echo '<td class="note" style="background-color: ' . $couleur . ';">' . $note . '</td>';

@@ -1,5 +1,5 @@
 <?php
-// Données : tableau associatif des serveurs (nom => cpu %, ram %, status "1" online / "0" offline)
+// Tableau associatif de tableaux : nom => cpu, ram, status (slides 63, 64)
 $serveurs = [
     "api-01"   => ["cpu" => 45, "ram" => 60, "status" => "1"],
     "api-02"   => ["cpu" => 92, "ram" => 78, "status" => "1"],
@@ -9,26 +9,26 @@ $serveurs = [
     "cache-01" => ["cpu" => 88, "ram" => 92, "status" => "1"]
 ];
 
-// calculerScore : score = 100 - (cpu + ram) / 2
+// Fonction : score = 100 - (cpu + ram) / 2 (slides 66, 71)
 function calculerScore($cpu, $ram)
 {
     return 100 - ($cpu + $ram) / 2;
 }
 
-// Variables du résumé et contenu HTML des lignes du tableau
+// Variables du résumé (slide 60)
 $totalOnline = 0;
 $sommeScores = 0;
 $meilleurScore = -1;
 $meilleurServeur = "";
 $lignes = "";
 
-// Parcours des serveurs : calcul du score, de l'état et de la couleur, puis construction de la ligne
+// Boucle foreach sur les serveurs (slide 69)
 foreach ($serveurs as $nom => $infos) {
     $cpu = $infos["cpu"];
     $ram = $infos["ram"];
     $score = calculerScore($cpu, $ram);
 
-    // Statut online / offline et comptage des serveurs en ligne
+    // Condition if/else : online ou offline (slide 67)
     if ($infos["status"] == "1") {
         $statusTexte = "online";
         $totalOnline++;
@@ -36,8 +36,10 @@ foreach ($serveurs as $nom => $infos) {
         $statusTexte = "offline";
     }
 
-    // Couleur et état : offline (gris) > critique (rouge) > score >= 50 (vert) > sinon (orange)
+    // Opérateur logique OU : critique si cpu > 85 ou ram > 90 (slide 66)
     $critique = ($cpu > 85 || $ram > 90);
+
+    // Condition if/elseif/else : couleur et état de la ligne (slide 67)
     if ($statusTexte == "offline") {
         $couleur = "rgb(200,200,200)";
         $etat = "ATTENTION";
@@ -52,14 +54,14 @@ foreach ($serveurs as $nom => $infos) {
         $etat = "ATTENTION";
     }
 
-    // Somme des scores et recherche du meilleur serveur
+    // Somme des scores et meilleur serveur (slides 66, 67)
     $sommeScores += $score;
     if ($score > $meilleurScore) {
         $meilleurScore = $score;
         $meilleurServeur = $nom;
     }
 
-    // Construction de la ligne HTML du serveur
+    // Construction de la ligne par concaténation (slide 61)
     $lignes .= '<tr class="row" style="background-color: ' . $couleur . ';">';
     $lignes .= '<td class="serveur">' . $nom . '</td>';
     $lignes .= '<td class="cpu">' . $cpu . '</td>';
@@ -70,7 +72,7 @@ foreach ($serveurs as $nom => $infos) {
     $lignes .= '</tr>';
 }
 
-// Score moyen de tous les serveurs
+// Score moyen avec la fonction count() (slide 65)
 $moyScores = $sommeScores / count($serveurs);
 ?>
 <!DOCTYPE html>
@@ -80,7 +82,7 @@ $moyScores = $sommeScores / count($serveurs);
     <title>Monitoring de serveurs</title>
 </head>
 <body>
-    <!-- Tableau HTML des serveurs -->
+    <!-- PHP mélangé avec du HTML (slide 58) -->
     <table id="table1" border="1">
         <tr>
             <th>Serveur</th>
@@ -93,7 +95,7 @@ $moyScores = $sommeScores / count($serveurs);
         <?php echo $lignes; ?>
     </table>
 
-    <!-- Résumé : serveurs en ligne, score moyen et meilleur serveur -->
+    <!-- Résumé affiché avec echo (slide 61) -->
     <h3>Résumé</h3>
     <p>Serveurs online: <span id="total_online_servers"><?php echo $totalOnline; ?></span></p>
     <p>Score moyen: <span id="moy_scores"><?php echo $moyScores; ?></span></p>
